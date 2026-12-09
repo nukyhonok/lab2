@@ -5,7 +5,7 @@
 int main(int argc, char* argv[])
 {
     if (argc < 4){
-        printf("€à£ã¬¥­â®¢ ¤®«¦­® ¡ëâì ¬¨­¨¬ã¬ 4\n");
+        fprintf(stderr, "ÐÑ€Ð³ÑƒÐ¼ÐµÐ½Ñ‚Ð¾Ð² Ð´Ð¾Ð»Ð¶Ð½Ð¾ Ð±Ñ‹Ñ‚ÑŒ Ð¼Ð¸Ð½Ð¸Ð¼ÑƒÐ¼ 4\n");
         return 1;
     }
 
@@ -19,14 +19,16 @@ int main(int argc, char* argv[])
     } else if (strcmp(argv[2], "-s") == 0) {
         command = 's';    
     } else {
-        printf("¥¢¥à­ ï ª®¬ ­¤ \n");
+        fprintf(stderr, "ÐÐµÐ²ÐµÑ€Ð½Ð°Ñ ÐºÐ¾Ð¼Ð°Ð½Ð´Ð°\n");
         return 2;
     }
     
     if (argc != (command == 'r' ? 5 : 4)){
-        printf("¥¢¥à­®¥ ª®«-¢®  à£ã¬¥­â®¢\n");
+        fprintf(stderr, "ÐÐµÐ²ÐµÑ€Ð½Ð¾Ðµ ÐºÐ¾Ð»-Ð²Ð¾ Ð°Ñ€Ð³ÑƒÐ¼ÐµÐ½Ñ‚Ð¾Ð²\n");
         return 3;
     }
+
+
 
     return 0;
 }
