@@ -23,12 +23,12 @@ int main(int argc, char* argv[])
         command = 's';    
     } else {
         fprintf(stderr, "Неверная команда\n");
-        return 2;
+        return 1;
     }
     
     if (argc != (command == 'r' ? 5 : 4)){
         fprintf(stderr, "Неверное кол-во аргументов\n");
-        return 3;
+        return 1;
     }
 
     // ==========================================
@@ -40,14 +40,14 @@ int main(int argc, char* argv[])
     FILE* input = fopen(path, "r+");
     if (input == NULL) {
         perror("Не получилось открыть файл");
-        return 4;
+        return 1;
     }
 
     FILE* output = fopen("temp.txt", "w");
     if (output == NULL) {
         perror("Не получилось открыть файл");
         fclose(input);
-        return 5;
+        return 1;
     }
 
     char* line = NULL;
